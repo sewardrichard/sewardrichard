@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/district-dark.webp">
-  <img width="100%" src="./assets/district-light.webp" alt="Banya Labs’ illustrated Southern African Innovation District skyline">
-</picture>
+<img width="100%" src="./assets/african-savannah.png" alt="Seward Mupereri · African savannah acacia against an orange sun">
 
 # Seward Mupereri
 
