@@ -1,69 +1,57 @@
-<div align="center">
-  <img src="./assets/banya-banner.png" alt="Banya Labs linework illustration of a terraced studio in a Southern African landscape" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/district-dark.webp">
+  <img width="100%" src="./assets/district-light.webp" alt="Banya Labs’ illustrated Southern African Innovation District skyline">
+</picture>
 
-  <h1>Seward Mupereri</h1>
-  <p><strong>Full-stack software engineer · Founder, Banya Labs</strong></p>
-  <p>Practical software for the people doing the work.</p>
+# Seward Mupereri
 
-  <p>
-    <a href="https://banyalabs.com/">Banya Labs</a> &nbsp;·&nbsp;
-    <a href="https://www.linkedin.com/in/seward-mupereri/">LinkedIn</a> &nbsp;·&nbsp;
-    <a href="mailto:sewardrichardmupereri@gmail.com">Email me</a>
-  </p>
-</div>
+**Computer engineer and founder of [Banya Labs](https://banyalabs.com/)**
 
----
+I started Banya Labs to build software and AI models for people across Africa, starting here in Southern Africa. I work on problems I recognise close to home. Can a meeting app follow us when we switch languages? Can a restaurant keep serving lunch when the internet drops?
 
-## What I build
+Those questions shape everything from the speech data I collect to the hardware I design for.
 
-I build business applications, client portals and automation through [Banya Labs](https://banyalabs.com/), a founder-led software studio focused on Southern Africa.
+## Sangano · Speech AI for Southern Africa
 
-My starting point is the recurring task: an enquiry that needs a follow-up, an order that is hard to track, or information a team keeps entering twice. I work across the interface, database and integrations to turn that task into a useful workflow.
+A meeting can start in English, switch to Shona for a debate and return to English for the decision. If the transcript misses the debate, the notes can tell you what changed and lose the reason why.
 
-- **Business software:** focused tools for enquiries, stock, quoting and day-to-day operations.
-- **Client systems:** portals, checklists and internal tools shaped around how a team works.
-- **AI and data workflows:** retrieval, data pipelines and assistants with clear review points.
+My goal with [Sangano](https://sangano.banyalabs.com/) is to build speech models that understand our languages, accents and the way we move between them. Private meeting notes are the first place I’m putting that research to work. Recordings stay on the user’s device for transcription and summarisation.
 
-The long-term ambition is to build and validate **100 useful software products**. That includes learning from users and improving the products already underway.
+My current speech research focuses on Shona, Zimbabwean Northern Ndebele and Southern African English. I’m studying how to identify the language being spoken as it changes. I look at precision and recall for each language separately because a good overall score can hide how often the system misses one language.
 
-## Selected Banya Labs work
+## Systems I’m building at Banya Labs
 
-| Project | Focus |
-| --- | --- |
-| **Contour** | Property enquiries, matching and follow-up for agency workflows. |
-| **Passione OS** | Stock visibility, supplier orders and delivery workflows for a bedding retailer. |
-| **Rusetat tools** | Service enquiries, private client checklists and staff review workflows. |
-| **Marii** | A quoting workflow in development for businesses that quote regularly. |
+### Ndiro · A restaurant till on the devices you already own
 
-Explore the product and client-work stories at [banyalabs.com](https://banyalabs.com/). Some client systems are maintained in private repositories.
+Buying a dedicated till and kitchen display can be a big expense for a small restaurant. I’m designing Ndiro around the phones, tablets and computers a team already has.
 
-## Public code to explore
+When a cashier takes an order, the customer gets a ticket number and the kitchen gets the order. When the food is ready, a bell sounds and a voice calls the number. The cashier can repeat the call if the customer misses it.
 
-- [**Agentic knowledge engineering pipeline**](https://github.com/sewardrichard/agentic-knowledge-engineering-data-pipeline): data engineering work around supply-chain information and AI retrieval.
-- [**MFZ AI chatbot**](https://github.com/sewardrichard/mfz-ai-chatbot): customer-enquiry handling and lead-distribution automation.
-- [**Cost2Class**](https://github.com/sewardrichard/cost2class): a browser-based academic budget planner with local storage and CSV import/export.
+The owner can review sales from those same orders. Today, the counter and kitchen need an internet connection. My next goal is to keep both stations talking over the local network during an outage, then sync sales when the connection returns.
 
-## Tools I work with
+### Muyeni · Visitor access
 
-| Area | Tools |
-| --- | --- |
-| Languages | TypeScript, JavaScript, Python, SQL |
-| Interfaces | Next.js, React, HTML, CSS, Tailwind CSS |
-| Backend and data | Node.js, PostgreSQL, Prisma, SQLite |
-| Infrastructure | Linux, Docker, Nginx, Hetzner, GitHub Actions |
-| AI development tools and harnesses | Codex, Antigravity, Hermes |
-| AI and automation | Dify, Langflow, retrieval pipelines, API and webhook integrations |
+In [Muyeni](https://muyeni.banyalabs.com/), a resident can share a QR pass before a visit. I also designed for the visitor who arrives without one. A guard can record the arrival directly, and the estate team can review the visit later. Both paths need to leave a clear record of who came in and where they were going.
 
-## How I approach the work
+## How I build
 
-- Understand the task before choosing the tools.
-- Keep the first useful release focused enough to put in front of users.
-- Design around the devices, connectivity and existing systems people actually use.
-- Make access, ownership and human review explicit.
-- Treat deployment, maintenance and operating cost as part of the product.
+**What happens if the till sends the same order twice?** The server might have saved it just before the connection dropped. In Ndiro, I give each order request a key. If the till retries with that key, the server returns the original order. The kitchen gets one ticket.
+
+<details>
+<summary>Under the hood · TypeScript, Prisma and PostgreSQL</summary>
+
+I lock the restaurant’s row inside a PostgreSQL transaction before checking the request key. If two requests arrive together, the second waits for the first to finish. That keeps ticket allocation in sequence without making another restaurant wait on the same lock.
+</details>
+My go-to stack is **TypeScript, React and Next.js** for applications, **Python and SQL** for data work, and **Docker and Linux** for deployment. I especially enjoy the point where data engineering meets systems design, whether I’m measuring which languages a model misses or deciding what a till should remember after a connection drops.
+
+## Public code
+
+- [**School Foundry**](https://github.com/Jiggabyte-Technology-Limited/school-foundry) · Offline-first desktop software for schools. Staff can mark attendance, update pupil records and track fees without internet access.
+- [**Supply chain data pipeline**](https://github.com/sewardrichard/agentic-knowledge-engineering-data-pipeline) · Preparing supply chain information for retrieval by AI assistants.
+- [**MFZ chatbot**](https://github.com/sewardrichard/mfz-ai-chatbot) · Connecting customer enquiries to automated lead distribution.
 
 ## Get in touch
 
-Working on a business process that needs better software? I’m open to conversations about focused products, client systems and useful integrations.
+Which language does your software struggle to understand? What stops working when your internet goes down? If you’re working on either problem in Africa, I’d love to compare notes.
 
-[sewardrichardmupereri@gmail.com](mailto:sewardrichardmupereri@gmail.com) · [LinkedIn](https://www.linkedin.com/in/seward-mupereri/) · [Banya Labs](https://banyalabs.com/)
+[Email me](mailto:sewardrichardmupereri@gmail.com) · [LinkedIn](https://www.linkedin.com/in/seward-mupereri/) · [Banya Labs](https://banyalabs.com/)
