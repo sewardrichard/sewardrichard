@@ -1,4 +1,4 @@
-<img width="100%" src="./assets/african-savannah.png" alt="Seward Mupereri · African savannah acacia against an orange sun">
+<img width="100%" src="./assets/savannah-in-code.png" alt="Seward Mupereri · Zimbabwe Bird and balancing rocks at sunset beside his name in curly braces">
 
 # Seward Mupereri
 
